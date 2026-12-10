@@ -357,7 +357,8 @@ export async function kernelProfile(args: KernelProfileArgs, options: KernelExec
         const env: Record<string, string> = {
           ...workerEnv,
           TRITON_CACHE_DIR: tritonCacheDir,
-          ENABLE_PRINT_UB_BITS: "true",
+          // Some Triton-Ascend toolchains reject --enable-print-memory-allocated-size; UB bits are diagnostic only.
+          ENABLE_PRINT_UB_BITS: "false",
           TRITON_PRINT_AUTOTUNING: "1",
         };
         // msprof replays in a child process. Forward the filtered environment and the capture settings.
